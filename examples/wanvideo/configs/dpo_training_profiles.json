@@ -1,0 +1,84 @@
+[
+  {
+    "name": "dpo_training_small",
+    "description": "Small-scale DPO training for testing",
+    "model": "Wan-AI/Wan2.2-TI2V-5B",
+    "parameters": {
+      "batch_size": 1,
+      "gradient_accumulation_steps": 4,
+      "num_epochs": 3,
+      "learning_rate": "1e-4",
+      "dpo_beta": 500.0,
+      "num_frames": 16,
+      "height": 384,
+      "width": 384,
+      "trainable_models": "dit",
+      "use_gradient_checkpointing": true
+    },
+    "memory_requirement": "24GB",
+    "estimated_duration": "2-3 hours (100 videos)"
+  },
+  {
+    "name": "dpo_training_medium",
+    "description": "Medium-scale DPO training with LoRA",
+    "model": "Wan-AI/Wan2.2-TI2V-5B",
+    "parameters": {
+      "batch_size": 2,
+      "gradient_accumulation_steps": 2,
+      "num_epochs": 10,
+      "learning_rate": "5e-4",
+      "dpo_beta": 500.0,
+      "num_frames": 32,
+      "height": 512,
+      "width": 512,
+      "trainable_models": "dit",
+      "lora_base_model": "dit",
+      "lora_rank": 32,
+      "use_gradient_checkpointing": true
+    },
+    "memory_requirement": "40GB (single GPU) or 80GB (multi-GPU split)",
+    "estimated_duration": "8-12 hours (1000 videos)"
+  },
+  {
+    "name": "dpo_training_large",
+    "description": "Large-scale DPO training with full model",
+    "model": "Wan-AI/Wan2.2-TI2V-5B",
+    "parameters": {
+      "batch_size": 4,
+      "gradient_accumulation_steps": 1,
+      "num_epochs": 20,
+      "learning_rate": "1e-4",
+      "dpo_beta": 500.0,
+      "num_frames": 32,
+      "height": 768,
+      "width": 768,
+      "trainable_models": "dit,text_encoder",
+      "use_gradient_checkpointing": true,
+      "use_gradient_checkpointing_offload": true,
+      "fp8_models": "vae,text_encoder"
+    },
+    "memory_requirement": "80GB per GPU (8 GPUs recommended)",
+    "estimated_duration": "24-36 hours (10000 videos)"
+  },
+  {
+    "name": "dpo_training_efficient",
+    "description": "Memory-efficient DPO with preprocessing",
+    "model": "Wan-AI/Wan2.2-TI2V-5B",
+    "parameters": {
+      "batch_size": 4,
+      "gradient_accumulation_steps": 1,
+      "num_epochs": 10,
+      "learning_rate": "1e-4",
+      "dpo_beta": 500.0,
+      "num_frames": 32,
+      "height": 512,
+      "width": 512,
+      "trainable_models": "dit",
+      "use_gradient_checkpointing": true,
+      "offload_models": "vae,text_encoder"
+    },
+    "preprocessing_enabled": true,
+    "memory_requirement": "24GB (preprocessing), 20GB (training)",
+    "estimated_duration": "6-8 hours preprocessing + 4-6 hours training (1000 videos)"
+  }
+]
